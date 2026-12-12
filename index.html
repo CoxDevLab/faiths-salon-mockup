@@ -70,6 +70,9 @@
   </nav>
   <div class="header-cta">
     <a class="call-link" href="tel:+18456638620" aria-label="Call (845) 663-8620">(845) 663-8620</a>
+    <button type="button" class="share-trigger" data-share-open aria-haspopup="dialog" aria-label="Share this site">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Share</span>
+    </button>
     <a class="btn btn-small" href="#book">Book Now</a>
   </div>
 </header>
@@ -408,12 +411,38 @@
       <div class="logo-name">Rolling Heads</div><div class="logo-sub">Alternative Hair Salon</div>
       <p>1754 Route 213, Rifton, NY 12471<br><a href="tel:+18456638620">(845) 663-8620</a></p>
     </div>
+    <div class="share-card">
+      <img class="share-card-qr" src="images/qr-site.png" alt="QR code for the Rolling Heads website" width="600" height="600" loading="lazy">
+      <div class="share-card-text">
+        <h3>Share this site</h3>
+        <p>Scan the code, or send the link to a friend.</p>
+        <button type="button" class="btn btn-small" data-share-open aria-haspopup="dialog">Share this site</button>
+      </div>
+    </div>
     <div class="foot-links">
       <a href="#services">Services</a><a href="#book">Book</a><a href="#gallery">Gallery</a><a href="#faq">FAQ</a><a href="#visit">Visit</a>
     </div>
   </div>
   <p class="copy">&copy; <span id="yr">2026</span> Rolling Heads Alternative Hair Salon &middot; Design preview with sample content</p>
 </footer>
+
+<!-- Share this site modal -->
+<div class="modal-backdrop" id="share-modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="share-title" tabindex="-1">
+    <button type="button" class="modal-close" id="share-close" aria-label="Close">&times;</button>
+    <p class="eyebrow">Pass it on</p>
+    <h2 id="share-title">Share Rolling Heads</h2>
+    <div class="qr-frame"><img id="share-qr" src="images/qr-site.png" alt="QR code linking to https://howardcox6874.github.io/faiths-salon-mockup/" width="600" height="600"></div>
+    <p class="qr-note">Scan to open on any phone &mdash; or save it to print for the salon.</p>
+    <div class="modal-actions">
+      <button type="button" class="btn" id="share-link-btn">Share link</button>
+      <button type="button" class="btn btn-ghost-dark" id="copy-link-btn">Copy link</button>
+      <a class="btn btn-ghost-dark" id="save-qr" href="images/qr-site.png" download="rolling-heads-qr.png">Save QR code</a>
+    </div>
+    <p class="share-url"><a href="https://howardcox6874.github.io/faiths-salon-mockup/">howardcox6874.github.io/faiths-salon-mockup</a></p>
+    <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+  </div>
+</div>
 
 <!-- Sticky mobile bar -->
 <div class="sticky-bar" id="sticky-bar">
