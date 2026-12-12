@@ -3,6 +3,7 @@
   // ---- Salon contact settings (edit here) ----
   var SALON_PHONE_SMS = '+18456638620';
   var SALON_EMAIL = 'fathyskins@gmail.com';
+  var SITE_URL = 'https://howardcox6874.github.io/faiths-salon-mockup/';
   var $ = function(id){return document.getElementById(id);};
 
   document.getElementById('yr').textContent = new Date().getFullYear();
@@ -142,5 +143,65 @@
   var bar = $('sticky-bar'), book = $('book');
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(en){ bar.classList.toggle('hide', en[0].isIntersecting); },{threshold:.25}).observe(book);
+  }
+  // ---- Share this site (QR code + link) ----
+  var modal = $('share-modal'), lastFocus = null;
+  var SHARE_DATA = { title: 'Rolling Heads Alternative Hair Salon', text: 'Check out Rolling Heads Alternative Hair Salon in Rifton, NY — cuts $20, color starting at $50.', url: SITE_URL };
+  function status(msg, err){ var el = $('share-status'); el.textContent = msg || ''; el.classList.toggle('err', !!err); }
+  function openShare(){
+    lastFocus = document.activeElement;
+    modal.hidden = false; document.body.classList.add('modal-open'); status('');
+    var cb = $('copy-link-btn'); cb.textContent = 'Copy link';
+    modal.querySelector('.modal').focus();
+  }
+  function closeShare(){
+    modal.hidden = true; document.body.classList.remove('modal-open');
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.querySelectorAll('[data-share-open]').forEach(function(b){ b.addEventListener('click', openShare); });
+  $('share-close').addEventListener('click', closeShare);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeShare(); });
+  document.addEventListener('keydown', function(e){
+    if(modal.hidden) return;
+    if(e.key === 'Escape'){ closeShare(); return; }
+    if(e.key === 'Tab'){ // keep focus inside the dialog
+      var f = modal.querySelectorAll('button, a[href]');
+      var first = f[0], last = f[f.length-1];
+      if(e.shiftKey && (document.activeElement === first || document.activeElement === modal.querySelector('.modal'))){ last.focus(); e.preventDefault(); }
+      else if(!e.shiftKey && document.activeElement === last){ first.focus(); e.preventDefault(); }
+    }
+  });
+
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.top='-1000px';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+    var ok = false; try{ ok = document.execCommand('copy'); }catch(_){}
+    document.body.removeChild(ta); return ok;
+  }
+  function copyLink(done){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(SITE_URL).then(function(){ done(true); }, function(){ done(fallbackCopy(SITE_URL)); });
+    } else done(fallbackCopy(SITE_URL));
+  }
+  $('copy-link-btn').addEventListener('click', function(){
+    var b = this;
+    copyLink(function(ok){
+      b.textContent = ok ? 'Copied!' : 'Copy link';
+      status(ok ? 'Link copied to clipboard.' : 'Copy failed — here is the link: ' + SITE_URL, !ok);
+      if(ok) setTimeout(function(){ b.textContent = 'Copy link'; }, 2200);
+    });
+  });
+  $('share-link-btn').addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share(SHARE_DATA).catch(function(err){ if(err && err.name !== 'AbortError') fallbackShare(); });
+    } else fallbackShare();
+  });
+  function fallbackShare(){
+    // No share sheet: copy the link; if that fails, open a text message with the link.
+    copyLink(function(ok){
+      if(ok) status('Link copied — paste it anywhere to share.');
+      else window.location.href = 'sms:?&body=' + encodeURIComponent(SHARE_DATA.text + ' ' + SITE_URL);
+    });
   }
 })();
