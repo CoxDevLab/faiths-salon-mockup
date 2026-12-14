@@ -3,7 +3,7 @@
   // ---- Salon contact settings (edit here) ----
   var SALON_PHONE_SMS = '+18456638620';
   var SALON_EMAIL = 'fathyskins@gmail.com';
-  var SITE_URL = 'https://howardcox6874.github.io/faiths-salon-mockup/';
+  var SITE_URL = 'https://coxdevlab.github.io/faiths-salon-mockup/';
   var $ = function(id){return document.getElementById(id);};
 
   document.getElementById('yr').textContent = new Date().getFullYear();
